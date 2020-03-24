@@ -1,10 +1,10 @@
 1.引入jar依赖
-        <dependency>
+`        <dependency>
             <artifactId>netty-easy</artifactId>
             <groupId>com.easy.netty</groupId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
-
+`
 2.spring boot整合，主类实现CommandLineRunner接口
 
 3.注入NetWorker
