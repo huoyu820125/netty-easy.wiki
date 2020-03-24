@@ -1,10 +1,17 @@
-1.spring boot整合，主类实现CommandLineRunner接口
+1.引入jar依赖
+        <dependency>
+            <artifactId>netty-easy</artifactId>
+            <groupId>com.easy.netty</groupId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
 
-2.注入NetWorker
+2.spring boot整合，主类实现CommandLineRunner接口
 
-3.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client
+3.注入NetWorker
 
-4.实现业务处理IHandlerBusinessLayer
+4.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client
+
+5.实现业务处理IHandlerBusinessLayer
 
 提示：server与client可以在同一进程内同时运行
 
