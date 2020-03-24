@@ -4,6 +4,8 @@
 
 3.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client
 
+4.实现网络事件处理handler
+
 提示：server与client可以在同一进程内同时运行
 
 最简client端示例代码
@@ -110,4 +112,45 @@ public class MainTask4OrderServer implements CommandLineRunner {
             .run()//运行
             .waitStop();//等待停止
     }
+}
+
+网络事件处理handler
+import com.easy.netty.sdk.IHandlerBusinessLayer;
+import com.easy.netty.sdk.NetConnectContext;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+/**
+ * @Author SunQian
+ * @CreateTime 2020/3/17 16:50
+ * @Description: TODO
+ */
+@Service
+@Slf4j
+public class HandlerServerEvent implements IHandlerBusinessLayer {
+
+    @Override
+    public void onConnected(NetConnectContext channel) throws Exception {
+        log.info("connected to the server {}!", channel.remoteAddress());
+        channel.sendMessage("1", "connected");
+    }
+
+    @Override
+    public void onMessage(NetConnectContext channel, String messageType, Object data) throws Exception {
+        log.info("received server msg({}):{}", messageType, data);
+        Thread.sleep(5000);
+        channel.sendMessage("1", "query");
+    }
+
+    @Override
+    public void onDisconnected(NetConnectContext channel) throws Exception {
+        log.info("closed connection from the server {}!", channel.remoteAddress());
+    }
+
+    @Override
+    public void onException(NetConnectContext channel, Throwable cause) throws Exception {
+        cause.printStackTrace();
+        channel.close();
+    }
+
 }
