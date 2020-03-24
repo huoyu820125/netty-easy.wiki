@@ -1,9 +1,13 @@
 1.spring boot整合，主类实现CommandLineRunner接口
+
 2.注入NetWorker
-3.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client，
+
+3.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client
+
 提示：server与client可以在同一进程内同时运行
 
 最简client端示例代码
+
 public class MainClient implements CommandLineRunner {
 
     public static void main(String[] args) {
@@ -22,6 +26,7 @@ public class MainClient implements CommandLineRunner {
 }
 
 最简server端示例代码
+
 public class MainServer implements CommandLineRunner {
     public static void main(String[] args) {
         SpringApplication.run(MainServer.class, args);
@@ -41,6 +46,7 @@ public class MainServer implements CommandLineRunner {
 }
 
 最完整client端示例代码
+
 public class MainClient implements CommandLineRunner {
 
     public static void main(String[] args) {
@@ -72,9 +78,10 @@ public class MainClient implements CommandLineRunner {
 }
 
 最完整server端示例代码
-public class MainServer implements CommandLineRunner {
+
+public class MainTask4OrderServer implements CommandLineRunner {
     public static void main(String[] args) {
-        SpringApplication.run(MainServer.class, args);
+        SpringApplication.run(MainTask4OrderServer.class, args);
     }
 
     @Autowired
@@ -87,10 +94,11 @@ public class MainServer implements CommandLineRunner {
     public void run(String... args) throws Exception {
         netWorker
             .assembler()//开始链式调用，定义装配
-            .setMemoryPool(null)//定义内存池，默认内存池
-            .setServerProtocol("testNettyServer", null)//定义服务testNettyServer使用的协议,默认协议
-            .setHandlerIdleConnection(null)//定义心跳事件处理器，默认的处理器
+            .setMemoryPool(null)//定义内存池，使用默认内存池,
+            .setServerProtocol("testNettyServer", null)//定义testNettyServer服务使用的协议
+            .setHandlerIdleConnection(null)//定义心跳事件处理器，使用默认的处理器
             .netWorker()//开始链式调用，操作netWorker
+            // 以上过程可省略，使用默认
             .server()//开始链式调用，操作server
             .initialize("testNettyServer", port)//初始化服务，设置服务名（等同于微服务体系的服务名）和服务端口
             .runtimeOptions()//开始链式调用设置运行时选项
