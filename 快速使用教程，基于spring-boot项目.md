@@ -5,6 +5,7 @@
             <version>1.0-SNAPSHOT</version>
         </dependency>
 `
+
 2.spring boot整合，主类实现CommandLineRunner接口
 
 3.注入NetWorker
