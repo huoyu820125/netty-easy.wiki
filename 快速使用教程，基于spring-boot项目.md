@@ -4,7 +4,7 @@
 
 3.实现CommandLineRunner接口run方法，在run方法中调用NetWorker的api运行server或client
 
-4.实现网络事件处理handler
+4.实现业务处理IHandlerBusinessLayer
 
 提示：server与client可以在同一进程内同时运行
 
@@ -114,7 +114,7 @@ public class MainTask4OrderServer implements CommandLineRunner {
     }
 }
 
-网络事件处理handler
+业务处理handler
 import com.easy.netty.sdk.IHandlerBusinessLayer;
 import com.easy.netty.sdk.NetConnectContext;
 import lombok.extern.slf4j.Slf4j;
