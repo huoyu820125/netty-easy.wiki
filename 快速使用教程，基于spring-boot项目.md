@@ -65,14 +65,16 @@ public class MainClient implements CommandLineRunner {
             .setHandlerIdleConnection(null)//定义心跳事件处理器，使用默认的处理器
             .netWorker()//开始链式调用，操作netWorker
             // 以上过程可省略，使用默认
-            .client().initialize()//初始化client组件
+            .client()//开始链式调用，操作client
+            .initialize()//初始化client组件
             .addServer("testNettyServer", "127.0.0.1", 8996)//连接一个服务
             .addServer("testNettyServer", "127.0.0.1", 8997)//连接一个服务
-            .runtimeOptions()//开始链式调用设置运行时选项
+            .runtimeOptions()//开始链式调用，设置运行时选项
             .heartbeatSecond(20)//20秒发送1次心跳
-            .reconnectSecond(5)//自动重连，每5秒尝试1次
-            .client()
-            .netWorker().run()//运行
+            .reconnectSecond(5)//当服务端未启动时，首次链接会每5秒尝试1次链接
+            .client()//开始链式调用，操作client
+            .netWorker()//开始链式调用，操作netWorker
+            .run()//运行
             .waitStop();//等待停止
     }
 }
