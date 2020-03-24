@@ -1,4 +1,4 @@
-1.引入jar依赖
+1.引入依赖
 `        <dependency>
             <artifactId>netty-easy</artifactId>
             <groupId>com.easy.netty</groupId>
